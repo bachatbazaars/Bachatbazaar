@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="BachatBazaar - Smart shopping, maximum bachat. Discover useful deals and offers.">
+<title>BachatBazaar | Smart Shopping, Maximum Bachat</title>
+<style>
+:root{--ink:#172033;--muted:#64748b;--brand:#0f766e;--accent:#f59e0b;--bg:#f5f7fb;--card:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#fff;position:sticky;top:0;z-index:5;box-shadow:0 2px 12px #17203312}
+.wrap{max-width:1100px;margin:auto;padding:0 18px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 0}
+.logo{font-size:24px;font-weight:800;color:var(--brand);letter-spacing:-.7px}.logo span{color:var(--accent)}
+nav{display:flex;gap:18px;flex-wrap:wrap}nav a{color:var(--ink);text-decoration:none;font-size:14px;font-weight:600}
+.lang{border:1px solid #dbe2ea;background:#fff;border-radius:20px;padding:8px 12px;font-weight:700}
+.hero{margin:22px auto;background:linear-gradient(120deg,#0f766e,#115e59);color:white;border-radius:22px;padding:34px 28px;display:grid;grid-template-columns:1.5fr 1fr;align-items:center;gap:20px}
+.hero h1{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:0 0 12px}.hero p{color:#e0f2f1;line-height:1.6;margin:0 0 20px}
+.btn{display:inline-block;background:var(--accent);color:#1f2937;text-decoration:none;font-weight:800;padding:12px 18px;border-radius:10px}
+.hero-badge{justify-self:center;background:#ffffff18;border:1px solid #ffffff40;border-radius:18px;padding:24px;text-align:center;font-size:20px;font-weight:800;max-width:230px}
+.section-head{display:flex;align-items:end;justify-content:space-between;margin:28px 0 14px}.section-head h2{margin:0;font-size:23px}.section-head small{color:var(--muted)}
+.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.category{background:var(--card);border:1px solid #e8edf4;border-radius:15px;padding:18px 12px;text-align:center;font-weight:700}.category b{display:block;font-size:26px;margin-bottom:8px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.product{background:var(--card);border:1px solid #e8edf4;border-radius:16px;padding:16px;box-shadow:0 4px 14px #17203308}
+.product .pic{height:115px;border-radius:12px;background:#eef5f4;display:grid;place-items:center;font-size:42px;margin-bottom:13px}
+.tag{display:inline-block;background:#ecfdf5;color:#047857;border-radius:20px;padding:5px 9px;font-size:11px;font-weight:800}
+.product h3{font-size:17px;margin:10px 0 6px}.product p{font-size:13px;color:var(--muted);line-height:1.5;min-height:38px}.price{font-weight:800;margin:10px 0;color:var(--brand)}
+.buy{display:block;text-align:center;background:var(--brand);color:white;text-decoration:none;padding:11px;border-radius:9px;font-weight:700;font-size:14px}
+.note{background:#fff7e6;border:1px solid #fde4a8;padding:13px 15px;border-radius:12px;color:#77520b;font-size:12px;line-height:1.5;margin:24px 0}
+footer{margin-top:35px;background:#172033;color:#dbe4ef;padding:28px 0;font-size:13px;line-height:1.7}footer a{color:#fff;margin-right:14px}
+@media(max-width:700px){.top{flex-wrap:wrap}.top nav{order:3;width:100%;gap:13px;overflow:auto;white-space:nowrap;padding:5px 0}.hero{grid-template-columns:1fr;padding:27px 22px}.hero-badge{justify-self:start}.categories{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:430px){.grid{grid-template-columns:1fr}.section-head h2{font-size:20px}}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+  <div class="logo">Bachat<span>Bazaar</span></div>
+  <nav><a href="#home">Home</a><a href="#categories">Categories</a><a href="#deals">Latest Deals</a><a href="#about">About</a></nav>
+  <button class="lang" onclick="toggleLang()" id="langBtn">हिंदी</button>
+</div></header>
+<main class="wrap" id="home">
+  <section class="hero">
+    <div><h1 id="heroTitle">Smart Shopping,<br>Maximum Bachat!</h1>
+      <p id="heroText">Discover useful deals, compare options and shop smarter. पूरे भारत के लिए शानदार ऑनलाइन ऑफर्स।</p>
+      <a class="btn" href="#deals" id="heroBtn">Explore Deals</a>
+    </div>
+    <div class="hero-badge">🛍️<br><span id="badgeText">Daily Deals<br>Smart Savings</span></div>
+  </section>
+  <section id="categories">
+    <div class="section-head"><h2 id="catTitle">Shop by Category</h2><small id="catSub">Find what you need</small></div>
+    <div class="categories">
+      <div class="category"><b>📱</b>Electronics</div><div class="category"><b>🏠</b>Home & Kitchen</div>
+      <div class="category"><b>💊</b>Health & Care</div><div class="category"><b>👟</b>Fashion & Lifestyle</div>
+    </div>
+  </section>
+  <section id="deals">
+    <div class="section-head"><h2 id="dealTitle">Featured Deals</h2><small id="dealSub">Handpicked for you</small></div>
+    <div class="grid">
+      <article class="product"><div class="pic">🎧</div><span class="tag">DEAL</span><h3>Wireless Earbuds</h3><p>Example product card. Add a real product and verified offer details.</p><div class="price">Check latest price</div><a class="buy" href="#" onclick="alert('Add your approved affiliate link here.');return false;">View Deal</a></article>
+      <article class="product"><div class="pic">🍳</div><span class="tag">POPULAR</span><h3>Kitchen Essentials</h3><p>Useful picks for everyday home and kitchen needs.</p><div class="price">Check latest price</div><a class="buy" href="#" onclick="alert('Add your approved affiliate link here.');return false;">View Deal</a></article>
+      <article class="product"><div class="pic">⌚</div><span class="tag">TRENDING</span><h3>Smartwatch</h3><p>Compare features and check the current seller price.</p><div class="price">Check latest price</div><a class="buy" href="#" onclick="alert('Add your approved affiliate link here.');return false;">View Deal</a></article>
+    </div>
+  </section>
+  <div class="note">Affiliate disclosure: BachatBazaar may earn a commission when you buy through qualifying links, at no extra cost to you. Prices and offers can change; always confirm them on the seller's website. Sample cards above are placeholders, not live offers.</div>
+  <section id="about"><div class="section-head"><h2>About BachatBazaar</h2></div><p style="color:var(--muted);line-height:1.7">BachatBazaar helps shoppers discover useful products and offers in one place. We aim to make online shopping simpler with clear information and helpful links.</p></section>
+</main>
+<footer><div class="wrap"><strong>BachatBazaar</strong> — Smart Shopping, Maximum Bachat.<br>
+<a href="#about">About Us</a><a href="#contact">Contact</a><a href="#privacy">Privacy Policy</a><br>
+© 2026 BachatBazaar. All rights reserved.
+</div></footer>
+<script>
+let hindi=false;
+function toggleLang(){
+  hindi=!hindi;
+  document.getElementById('langBtn').textContent=hindi?'English':'हिंदी';
+  document.getElementById('heroTitle').innerHTML=hindi?'समझदारी से खरीदें,<br>ज्यादा बचत करें!':'Smart Shopping,<br>Maximum Bachat!';
+  document.getElementById('heroText').textContent=hindi?'उपयोगी डील्स खोजें, विकल्पों की तुलना करें और बेहतर खरीदारी करें। पूरे भारत के लिए शानदार ऑनलाइन ऑफर्स।':'Discover useful deals, compare options and shop smarter. पूरे भारत के लिए शानदार ऑनलाइन ऑफर्स।';
+  document.getElementById('heroBtn').textContent=hindi?'डील्स देखें':'Explore Deals';
+  document.getElementById('catTitle').textContent=hindi?'कैटेगरी के अनुसार खरीदें':'Shop by Category';
+  document.getElementById('catSub').textContent=hindi?'अपनी जरूरत का सामान खोजें':'Find what you need';
+  document.getElementById('dealTitle').textContent=hindi?'चुनिंदा डील्स':'Featured Deals';
+  document.getElementById('dealSub').textContent=hindi?'आपके लिए चुने गए ऑफर्स':'Handpicked for you';
+}
+</script>
+</body></html>
